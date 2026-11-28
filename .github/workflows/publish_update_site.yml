@@ -3,6 +3,11 @@ name: Publish update site
 on:
   push:
     branches: [main]
+    # Automation and documentation do not change the update site. If only these files change,
+    # nothing is published; "Run workflow" still builds on demand.
+    paths-ignore:
+      - '.github/**'
+      - '**/*.md'
   workflow_dispatch:
 
 permissions:

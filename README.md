@@ -30,7 +30,14 @@ Requires Java 21 and Maven 3.9:
     mvn clean verify -DskipTests -DskipITests
 
 The update site is created in `site/target/repository`. A push to `main` builds it without running
-tests and publishes it to GitHub Pages (`.github/workflows/publish_update_site.yml`).
+tests and publishes it to GitHub Pages (`.github/workflows/publish_update_site.yml`). Pushes that
+change only `.github/` or Markdown files do not publish.
+
+## Changes of the original project
+
+Every Monday `.github/workflows/check_upstream.yml` looks for new commits in the original project
+and reports them in an issue of this fork. It does not merge or publish anything. GitHub pauses
+scheduled workflows after 60 days without repository activity.
 
 ## License
 
