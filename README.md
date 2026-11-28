@@ -1,3 +1,46 @@
+# Unofficial fork: Server Tools with WildFly 35+ and 38+
+
+> This is an **unofficial** community fork of
+> [jbosstools/jbosstools-server](https://github.com/jbosstools/jbosstools-server).
+> It is not provided, endorsed or supported by Red Hat or the JBoss Tools project.
+> JBoss and WildFly are names of their respective owners.
+
+## What this fork adds
+
+- Server types **WildFly 35+** (Java 17-21) and **WildFly 38+** (Java 17-25)
+- WildFly 36.0.1, 37.0.1 and 42.0.0 for the *Download Runtimes* dialog (bundled list
+  `stacks/additional-stacks.yaml`, in addition to the external JBoss stacks list)
+- Version detection for installations that ship the product manifest only inside a jar (e.g. WildFly 42)
+- Server adapter features are versioned **3.100.x** to tell them apart from the original
+
+Tried by hand with Eclipse 2026-06 and WildFly 42.0.0 on Windows: create, start, deploy, debug.
+The upstream test suite has not been run for these changes.
+
+## Install from the update site
+
+In Eclipse choose *Help > Install New Software... > Add...* and enter the GitHub Pages address of
+this repository (`https://<owner>.github.io/<repository>/`).
+**Uncheck "Contact all update sites during install to find required software"** and review the
+*Install Details* page before finishing; otherwise Eclipse may update unrelated platform parts.
+
+## Build and publish
+
+Requires Java 21 and Maven 3.9:
+
+    mvn clean verify -DskipTests -DskipITests
+
+The update site is created in `site/target/repository`. A push to `main` builds it without running
+tests and publishes it to GitHub Pages (`.github/workflows/publish_update_site.yml`).
+
+## License
+
+The sources keep the license stated in their headers: mostly the Eclipse Public License,
+some files the LGPL or the Apache License.
+
+---
+
+The following is the README of the original project.
+
 # The Server Tools project
 
 ## Summary

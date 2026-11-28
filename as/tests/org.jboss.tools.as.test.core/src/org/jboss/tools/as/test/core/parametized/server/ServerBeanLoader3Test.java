@@ -112,6 +112,8 @@ public class ServerBeanLoader3Test extends TestCase {
 		expected.put(IJBossToolingConstants.SERVER_WILDFLY_240, new Data(JBossServerType.WILDFLY240, "24.0"));
 		expected.put(IJBossToolingConstants.SERVER_EAP_80, new Data(JBossServerType.EAP80, "8.0"));
 		expected.put(IJBossToolingConstants.SERVER_WILDFLY_270, new Data(JBossServerType.WILDFLY270, "27.0"));
+		expected.put(IJBossToolingConstants.SERVER_WILDFLY_350, new Data(JBossServerType.WILDFLY350, "35.0"));
+		expected.put(IJBossToolingConstants.SERVER_WILDFLY_380, new Data(JBossServerType.WILDFLY380, "38.0"));
 		// AUTOGEN_SERVER_ADAPTER_CHUNK
 		// NEW_SERVER_ADAPTER
 	}

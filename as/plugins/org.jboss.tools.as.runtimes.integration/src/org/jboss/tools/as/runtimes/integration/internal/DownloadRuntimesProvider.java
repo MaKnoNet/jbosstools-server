@@ -11,6 +11,7 @@
 package org.jboss.tools.as.runtimes.integration.internal;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 
 import org.eclipse.core.runtime.IProgressMonitor;
@@ -53,7 +54,11 @@ public class DownloadRuntimesProvider extends AbstractStacksDownloadRuntimesProv
 	
 	
 	protected Stacks[] getStacks(IProgressMonitor monitor) {
-		return new StacksManager().getStacks("Loading Downloadable Runtimes", monitor, StacksManager.StacksType.PRESTACKS_TYPE, StacksManager.StacksType.STACKS_TYPE);
+		Stacks[] published = new StacksManager().getStacks("Loading Downloadable Runtimes", monitor, StacksManager.StacksType.PRESTACKS_TYPE, StacksManager.StacksType.STACKS_TYPE);
+		// Appended last, so that bundled entries win over published ones with the same id
+		Stacks[] all = Arrays.copyOf(published, published.length + 1);
+		all[published.length] = new BundledStacksLoader().load();
+		return all;
 	}
 	
 	protected void traverseStacks(Stacks stacks, ArrayList<DownloadRuntime> list, IProgressMonitor monitor) {

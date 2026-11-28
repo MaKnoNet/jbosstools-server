@@ -33,6 +33,7 @@ import org.jboss.ide.eclipse.as.core.server.internal.extendedproperties.JBossEAP
 import org.jboss.ide.eclipse.as.core.server.internal.extendedproperties.JBossEAP72ExtendedProperties;
 import org.jboss.ide.eclipse.as.core.server.internal.extendedproperties.JBossEAP73ExtendedProperties;
 import org.jboss.ide.eclipse.as.core.server.internal.extendedproperties.JBossEAP80ExtendedProperties;
+import org.jboss.ide.eclipse.as.core.server.internal.extendedproperties.Wildfly35PlusExtendedProperties;
 import org.jboss.ide.eclipse.as.core.server.internal.extendedproperties.JBossExtendedProperties;
 import org.jboss.ide.eclipse.as.core.server.internal.extendedproperties.ServerExtendedProperties;
 import org.jboss.ide.eclipse.as.core.server.internal.extendedproperties.Wildfly100ExtendedProperties;
@@ -83,6 +84,10 @@ public class ExtendedServerPropertiesAdapterFactory implements IAdapterFactory, 
 			
 			// NEW_SERVER_ADAPTER
 			// AUTOGEN_SERVER_ADAPTER_CHUNK
+			if( SERVER_WILDFLY_380.equals(typeId) || WILDFLY_380.equals(typeId))
+				return new Wildfly35PlusExtendedProperties(adaptable, "38.0");
+			if( SERVER_WILDFLY_350.equals(typeId) || WILDFLY_350.equals(typeId))
+				return new Wildfly35PlusExtendedProperties(adaptable, "35.0");
 			if( SERVER_WILDFLY_270.equals(typeId) || WILDFLY_270.equals(typeId))
 				return new JBossEAP80ExtendedProperties(adaptable, "27.0");
 			if( SERVER_EAP_80.equals(typeId) || EAP_80.equals(typeId))

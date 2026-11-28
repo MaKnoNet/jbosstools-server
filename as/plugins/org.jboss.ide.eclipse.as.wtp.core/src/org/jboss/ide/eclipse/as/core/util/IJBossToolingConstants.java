@@ -52,6 +52,10 @@ public interface IJBossToolingConstants {
 	// AUTOGEN_SERVER_ADAPTER_CHUNK
 	public static final String WILDFLY_270 = "org.jboss.ide.eclipse.as.runtime.wildfly.270"; //$NON-NLS-1$
 	public static final String SERVER_WILDFLY_270 = "org.jboss.ide.eclipse.as.wildfly.270"; //$NON-NLS-1$
+	public static final String WILDFLY_350 = "org.jboss.ide.eclipse.as.runtime.wildfly.350"; //$NON-NLS-1$
+	public static final String SERVER_WILDFLY_350 = "org.jboss.ide.eclipse.as.wildfly.350"; //$NON-NLS-1$
+	public static final String WILDFLY_380 = "org.jboss.ide.eclipse.as.runtime.wildfly.380"; //$NON-NLS-1$
+	public static final String SERVER_WILDFLY_380 = "org.jboss.ide.eclipse.as.wildfly.380"; //$NON-NLS-1$
 	public static final String WILDFLY_240 = "org.jboss.ide.eclipse.as.runtime.wildfly.240"; //$NON-NLS-1$
 	public static final String SERVER_WILDFLY_240 = "org.jboss.ide.eclipse.as.wildfly.240"; //$NON-NLS-1$
 	public static final String WILDFLY_230 = "org.jboss.ide.eclipse.as.runtime.wildfly.230"; //$NON-NLS-1$
@@ -114,6 +118,8 @@ public interface IJBossToolingConstants {
 			WILDFLY_240,
 			EAP_80,
 			WILDFLY_270,
+			WILDFLY_350,
+			WILDFLY_380,
 			// AUTOGEN_SERVER_ADAPTER_CHUNK
 	};
 	// NEW_SERVER_ADAPTER Add the new runtime constant above this line
@@ -138,6 +144,8 @@ public interface IJBossToolingConstants {
 		SERVER_WILDFLY_240,
 		SERVER_EAP_80,
 		SERVER_WILDFLY_270,
+		SERVER_WILDFLY_350,
+		SERVER_WILDFLY_380,
 		// AUTOGEN_SERVER_ADAPTER_CHUNK
 	};
 	// NEW_SERVER_ADAPTER Add the new server id above this line

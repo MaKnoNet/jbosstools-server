@@ -18,6 +18,7 @@ import org.jboss.ide.eclipse.as.core.util.IJBossToolingConstants;
 
 public class ServerBeanTypeWildfly10Plus extends JBossServerType {
 	private static final String WF_100_RELEASE_MANIFEST_KEY = "JBoss-Product-Release-Version"; //$NON-NLS-1$
+	private static final String PRODUCT_MODULE = "org.jboss.as.product"; //$NON-NLS-1$
 	public ServerBeanTypeWildfly10Plus(String version4Char, String serverTypeId) {
 		this(version4Char, serverTypeId, "wildfly-full");
 	}
@@ -49,9 +50,23 @@ public class ServerBeanTypeWildfly10Plus extends JBossServerType {
 
 		@Override
 		public String getFullVersion(File location, File systemFile) {
-			String vers = ServerBeanType.getManifestPropFromJBossModulesFolder(new File[]{new File(location, "modules")}, 
-					"org.jboss.as.product", productFolder + "/dir/META-INF", WF_100_RELEASE_MANIFEST_KEY);
+			String vers = readProductVersion(location, productFolder);
 			return getFullVersionWildFly10Impl(vers, this.version4Char, this.serverTypeId);
+		}
+
+		/**
+		 * Reads the release version of the product module. Older installations ship its manifest
+		 * unpacked in {@code <slot>/dir/META-INF}, newer ones (e.g. WildFly 42) only inside the
+		 * jar of the module.
+		 */
+		static String readProductVersion(File location, String slot) {
+			File[] moduleRoots = new File[]{new File(location, "modules")};
+			String unpacked = ServerBeanType.getManifestPropFromJBossModulesFolder(moduleRoots,
+					PRODUCT_MODULE, slot + "/dir/META-INF", WF_100_RELEASE_MANIFEST_KEY);
+			if( unpacked != null )
+				return unpacked;
+			return ServerBeanType.getManifestPropFromJBossModules(moduleRoots,
+					PRODUCT_MODULE, slot, WF_100_RELEASE_MANIFEST_KEY);
 		}
 
 		public static String getFullVersionWildFly10Impl(String vers, 

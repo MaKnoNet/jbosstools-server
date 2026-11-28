@@ -51,6 +51,8 @@ public class JBossModulesDefaultClasspathModel extends InternalRuntimeClasspathM
 			IJBossToolingConstants.WILDFLY_240,
 			IJBossToolingConstants.EAP_80,
 			IJBossToolingConstants.WILDFLY_270,
+			IJBossToolingConstants.WILDFLY_350,
+			IJBossToolingConstants.WILDFLY_380,
 			// AUTOGEN_SERVER_ADAPTER_CHUNK
 	});
 	// NEW_SERVER_ADAPTER

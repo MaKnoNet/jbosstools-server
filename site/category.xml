@@ -4,11 +4,11 @@
 	To install these features, point Eclipse at this site.
 	</description>
 
-	<category-def label="JBoss Tools Server Nightly Build Update Site" name="AllFeatures">
-		<description>JBoss Tools Server Nightly Build Update Site: contains all features in this build.</description>
+	<category-def label="JBoss Server Adapter - unofficial fork (WildFly 38+)" name="AllFeatures">
+		<description>Unofficial community fork of JBoss Tools Server, not provided or supported by Red Hat: contains all features in this build.</description>
 	</category-def>
-	<category-def label="JBoss Tools Server Nightly Build Update Site" name="AllSources">
-		<description>JBoss Tools Server Nightly Build Update Site: contains all source features in this build.</description>
+	<category-def label="JBoss Server Adapter - unofficial fork (WildFly 38+)" name="AllSources">
+		<description>Unofficial community fork of JBoss Tools Server, not provided or supported by Red Hat: contains all source features in this build.</description>
 	</category-def>
 
 <!-- archives -->

@@ -183,6 +183,8 @@ public class EJB3ClasspathContainer
                 case WILDFLY_240:
                 case EAP_80:
                 case WILDFLY_270:
+                case WILDFLY_350:
+                case WILDFLY_380:
                 // AUTOGEN_SERVER_ADAPTER_CHUNK
 					ret = getEap61Jars(homePath);
 					break;

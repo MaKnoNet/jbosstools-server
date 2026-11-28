@@ -286,6 +286,8 @@ public class XPathModel extends UnitedServerListener {
 		rtToPortsFile = new HashMap<String, URL>();
 		// AUTOGEN_SERVER_ADAPTER_CHUNK
 		rtToPortsFile.put(IConstants.WILDFLY_270, getURLFor(DEFAULT_PROPS_80));
+		rtToPortsFile.put(IConstants.WILDFLY_350, getURLFor(DEFAULT_PROPS_80));
+		rtToPortsFile.put(IConstants.WILDFLY_380, getURLFor(DEFAULT_PROPS_80));
 		rtToPortsFile.put(IConstants.EAP_80, getURLFor(DEFAULT_PROPS_80));
 		rtToPortsFile.put(IConstants.WILDFLY_240, getURLFor(DEFAULT_PROPS_80));
 		rtToPortsFile.put(IConstants.EAP_74, getURLFor(DEFAULT_PROPS_80));
