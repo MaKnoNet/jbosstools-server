@@ -7,27 +7,71 @@
 
 ## What this fork adds
 
-- Server types **WildFly 35+** (Java 17-21) and **WildFly 38+** (Java 17-25)
+- Server types **WildFly 35+** (project facets up to Java 21) and **WildFly 38+** (up to Java 25);
+  both need Java 17 or newer
 - WildFly 36.0.1, 37.0.1 and 42.0.0 for the *Download Runtimes* dialog (bundled list
   `stacks/additional-stacks.yaml`, in addition to the external JBoss stacks list)
 - Version detection for installations that ship the product manifest only inside a jar (e.g. WildFly 42)
-- Server adapter features are versioned **3.100.x** to tell them apart from the original
+- All features of the update site are versioned **3.100.x** (server adapter, archives) or
+  **1.100.x** (JMX, Tomcat runtimes, launch bar) to tell them apart from the original
+- Because the server types WildFly 35+ and 38+ exist now, entries of the external JBoss stacks
+  list for these types can appear in *Download Runtimes* as well
 
-Tried by hand with Eclipse 2026-06 and WildFly 42.0.0 on Windows: create, start, deploy, debug.
-The upstream test suite has not been run for these changes.
+Tried by hand with Eclipse 4.41 (2026-09) and WildFly 42.0.0 on Windows: create, start, deploy, debug.
+
+Automated tests (Windows, Java 21, 2026-11-28), compared with the original project:
+
+- Unit tests and the integration tests `as.itests` and `management.itests`: no test case that
+  passes in the original fails in this fork. Both projects have failing cases in this setup.
+- WildFly 38+ adapter against a copy of WildFly 42.0.0: the tests for version detection and server
+  setup pass. The tests that need a running server fail in this setup (Java 8 is missing, no
+  connection to the server), so start and deployment are **not** covered by automated tests.
+- The integration tests have not run against a WildFly 35+ server.
+- The Tomcat tests and the UI tests have not been run.
+
+## Prerequisites
+
+This update site replaces the Server Tools only (server adapter, archives, JMX, Tomcat runtimes
+and launch bar). They require parts of
+[JBoss Tools](https://github.com/jbosstools) that this site does **not** contain (Foundation,
+Runtime, Stacks, Common and Usage bundles). Install the original JBoss Tools server adapter first,
+so that these parts are already present. Installing into an Eclipse without them has not been tried.
 
 ## Install from the update site
 
-In Eclipse choose *Help > Install New Software... > Add...* and enter the GitHub Pages address of
-this repository (`https://<owner>.github.io/<repository>/`).
+In Eclipse choose *Help > Install New Software... > Add...* and enter
+`https://maknonet.github.io/jbosstools-server/`.
 **Uncheck "Contact all update sites during install to find required software"** and review the
 *Install Details* page before finishing; otherwise Eclipse may update unrelated platform parts.
+Back up your Eclipse installation first.
+
+The features of this fork show the provider *Unofficial fork (not Red Hat)* and the version
+**3.100.x** or **1.100.x**.
+
+## Return to the original project
+
+Because these versions are higher than the version numbers of the original, Eclipse does not offer an
+original release as an update while its version is lower. To switch back:
+
+1. Open *Help > About Eclipse > Installation Details*, select the features of the provider
+   *Unofficial fork (not Red Hat)*
+   and choose *Uninstall...*.
+2. Restart Eclipse and install the original server adapter again.
+
+Servers of the types WildFly 35+ and 38+ only work afterwards if the installed original provides
+the same server types. This way back has not been tried.
 
 ## Build and publish
 
 Requires Java 21 and Maven 3.9:
 
     mvn clean verify -DskipTests -DskipITests
+
+The integration tests (`-DskipITests=false`) need paths without spaces. They download WildFly 24,
+26 and 27, but not 35+ or 38+. To test those, point the build at a **copy** of an installation
+(the tests start the server and deploy into it):
+
+    -Djbosstools.test.jboss.home.35.0=<path> -Djbosstools.test.jboss.home.38.0=<path>
 
 The update site is created in `site/target/repository`. A push to `main` builds it without running
 tests and publishes it to GitHub Pages (`.github/workflows/publish_update_site.yml`). Pushes that

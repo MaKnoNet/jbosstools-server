@@ -17,7 +17,9 @@ fork_ref="${FORK_REF:-HEAD}"
 
 git fetch --quiet "https://github.com/${UPSTREAM_REPOSITORY}.git" "${UPSTREAM_BRANCH}"
 upstream_head="$(git rev-parse FETCH_HEAD)"
-missing="$(git rev-list --count "${fork_ref}..${upstream_head}")"
+# --cherry-pick leaves out commits whose patch the fork already contains, e.g. after a cherry-pick.
+# Several commits squashed into one are still reported.
+missing="$(git rev-list --count --cherry-pick --right-only "${fork_ref}...${upstream_head}")"
 
 if [ "${missing}" -eq 0 ]; then
     echo "No new commits in ${UPSTREAM_REPOSITORY}."
@@ -32,7 +34,7 @@ marker="<!-- upstream-head:${upstream_head} -->"
 body="$(
     printf '%s\n\n' "${marker}"
     printf 'Commits in %s missing in this fork: %s\n\n' "${UPSTREAM_REPOSITORY}" "${missing}"
-    git log --max-count="${MAX_LISTED_COMMITS}" --format='    %h %cs %s' "${fork_ref}..${upstream_head}"
+    git log --max-count="${MAX_LISTED_COMMITS}" --cherry-pick --right-only --format='    %h %cs %s' "${fork_ref}...${upstream_head}"
     printf '\nChanges: https://github.com/%s/compare/%s...%s\n\n' \
         "${UPSTREAM_REPOSITORY}" "${merge_base}" "${upstream_head}"
     printf 'Merge on a separate branch, build and test. A push to main publishes the update site.\n'
@@ -44,7 +46,7 @@ if [ "${DRY_RUN:-0}" = "1" ]; then
 fi
 
 # A closed report for the same state means it has been dealt with, so do not open it again.
-reported="$(gh issue list --state all --limit 200 --json body \
+reported="$(gh issue list --state all --limit 1000 --json body \
     --jq "[.[] | select(.body | contains(\"${marker}\"))] | length")"
 if [ "${reported}" -gt 0 ]; then
     echo "This state of ${UPSTREAM_REPOSITORY} has been reported before."

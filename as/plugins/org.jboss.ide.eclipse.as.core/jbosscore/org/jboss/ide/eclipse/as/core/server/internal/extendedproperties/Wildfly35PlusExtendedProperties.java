@@ -16,7 +16,7 @@ import org.jboss.ide.eclipse.as.core.server.IDefaultLaunchArguments;
  * Java 17 and open additional JDK packages on startup.
  */
 public class Wildfly35PlusExtendedProperties extends JBossEAP80ExtendedProperties {
-    private static final String MINIMUM_EXECUTION_ENVIRONMENT = "JavaSE-17"; // $NON-NLS-1$
+    private static final String MINIMUM_EXECUTION_ENVIRONMENT = "JavaSE-17"; //$NON-NLS-1$
 
     public Wildfly35PlusExtendedProperties(IAdaptable adaptable, String runtimeTypeVersion) {
         super(adaptable, runtimeTypeVersion);

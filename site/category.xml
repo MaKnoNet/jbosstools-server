@@ -10,6 +10,9 @@
 	<category-def label="JBoss Server Adapter - unofficial fork (WildFly 38+)" name="AllSources">
 		<description>Unofficial community fork of JBoss Tools Server, not provided or supported by Red Hat: contains all source features in this build.</description>
 	</category-def>
+	<category-def label="Tests of the unofficial fork (not needed to use the adapter)" name="TestFeatures">
+		<description>Test features for developers. They need test libraries which this site does not contain.</description>
+	</category-def>
 
 <!-- archives -->
 
@@ -20,7 +23,7 @@
 		<category name="AllFeatures"/>
 	</feature>
 	<feature id="org.jboss.ide.eclipse.archives.test.feature">
-		<category name="AllFeatures"/>
+		<category name="TestFeatures"/>
 	</feature>
 	<!-- sources -->
 	<feature id="org.jboss.ide.eclipse.archives.feature.source">
@@ -55,7 +58,7 @@
 		<category name="AllFeatures" />
 	</feature>
 	<feature id="org.jboss.ide.eclipse.as.test.feature">
-		<category name="AllFeatures" />
+		<category name="TestFeatures" />
 	</feature>
 	<!-- sources -->
 	<feature id="org.jboss.ide.eclipse.as.feature.source">
@@ -87,7 +90,7 @@
 		<category name="AllFeatures"/>
 	</feature>
 	<feature id="org.jboss.tools.jmx.test.feature">
-        	<category name="AllFeatures"/>
+        	<category name="TestFeatures"/>
         </feature>
 	<!-- sources -->
 	<feature id="org.jboss.tools.jmx.feature.source">
@@ -103,7 +106,7 @@
 		<category name="AllFeatures" />
 	</feature>
 	<feature id="org.jboss.tools.wtp.runtimes.tomcat.tests.feature">
-		<category name="AllFeatures" />
+		<category name="TestFeatures" />
 	</feature>
 	<feature id="org.jboss.tools.wtp.server.launchbar.feature">
 		<category name="AllFeatures"/>

@@ -22,7 +22,9 @@ import org.junit.runners.Suite.SuiteClasses;
 	UnitedServerListenerTest.class,
 	RSEUtilsTest.class,
 	VersionStringUtilTest.class,
-	ServerHomeValidationUtilityTest.class
+	ServerHomeValidationUtilityTest.class,
+	WildflyProductVersionTest.class,
+	BundledStacksLoaderTest.class
 })
 public class UtilsSuite {
 }
