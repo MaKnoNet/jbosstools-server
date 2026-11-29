@@ -1,7 +1,7 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: %BundleName
-Bundle-Vendor: %BundleVendor
+Bundle-Vendor: Unofficial fork (not Red Hat)
 Bundle-Localization: plugin
 Bundle-SymbolicName: org.jboss.tools.as.itests
 Bundle-Version: 3.100.0.qualifier

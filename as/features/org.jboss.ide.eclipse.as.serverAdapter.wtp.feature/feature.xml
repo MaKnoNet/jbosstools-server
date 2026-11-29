@@ -5,7 +5,7 @@
    version="3.100.0.qualifier" 
    license-feature="org.jboss.tools.foundation.license.feature"
    license-feature-version="0.0.0"
-   provider-name="%providerName">
+   provider-name="%forkProviderName">
 
 
    <description url="http://www.jboss.org/tools">

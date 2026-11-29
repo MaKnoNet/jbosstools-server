@@ -26,28 +26,45 @@ import org.osgi.framework.FrameworkUtil;
  *
  * <p>Stateless and therefore thread safe.
  */
-class BundledStacksLoader extends StacksManager {
-    private static final IPath BUNDLED_STACKS = new Path("stacks/additional-stacks.yaml"); // $NON-NLS-1$
+public class BundledStacksLoader extends StacksManager {
+    private static final IPath BUNDLED_STACKS = new Path("stacks/additional-stacks.yaml"); //$NON-NLS-1$
 
     /**
      * @return the bundled stacks, or {@code null} if they cannot be read. The reason is logged.
      */
-    Stacks load() {
+    public Stacks load() {
         Bundle bundle = FrameworkUtil.getBundle(BundledStacksLoader.class);
         URL entry = FileLocator.find(bundle, BUNDLED_STACKS, null);
         if (entry == null) {
-            log(bundle, "Missing bundled file " + BUNDLED_STACKS, null); // $NON-NLS-1$
+            log("Missing bundled file " + BUNDLED_STACKS, null); //$NON-NLS-1$
             return null;
         }
         try {
-            return getStacksFromFile(new File(FileLocator.toFileURL(entry).getPath()));
+            return load(new File(FileLocator.toFileURL(entry).getPath()));
         } catch (IOException e) {
-            log(bundle, "Cannot read bundled file " + BUNDLED_STACKS, e); // $NON-NLS-1$
+            log("Cannot locate bundled file " + BUNDLED_STACKS, e); //$NON-NLS-1$
             return null;
         }
     }
 
-    private static void log(Bundle bundle, String message, Exception cause) {
+    /**
+     * @return the stacks of the given file, or {@code null}. Nothing is logged if the argument is
+     *     {@code null} or the file does not exist. If an existing file cannot be read or parsed, the
+     *     reason is logged.
+     */
+    public Stacks load(File stacksFile) {
+        try {
+            return getStacksFromFile(stacksFile);
+        } catch (IOException | RuntimeException e) {
+            // The YAML parser reports malformed content with unchecked exceptions. Letting them
+            // pass would also hide the runtimes of the public stacks files.
+            log("Cannot read stacks file " + stacksFile, e); //$NON-NLS-1$
+            return null;
+        }
+    }
+
+    private static void log(String message, Exception cause) {
+        Bundle bundle = FrameworkUtil.getBundle(BundledStacksLoader.class);
         Platform.getLog(bundle).log(new Status(IStatus.ERROR, bundle.getSymbolicName(), message, cause));
     }
 }

@@ -22,4 +22,4 @@ Export-Package: org.jboss.ide.eclipse.as.reddeer.matcher,
  org.jboss.ide.eclipse.as.reddeer.server.wizard.page,
  org.jboss.ide.eclipse.as.reddeer.server.family
 Eclipse-BundleShape: jar
-Bundle-Vendor: Red Hat
+Bundle-Vendor: Unofficial fork (not Red Hat)

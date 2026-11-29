@@ -21,5 +21,5 @@ Bundle-ClassPath: .,
  lib/xnio-api-3.3.4.Final.jar,
  lib/xnio-nio-3.3.4.Final.jar
 Service-Component: OSGI-INF/*.xml
-Bundle-Vendor: Red Hat
+Bundle-Vendor: Unofficial fork (not Red Hat)
 Bundle-Localization: plugin 

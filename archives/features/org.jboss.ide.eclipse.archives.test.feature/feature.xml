@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feature
       id="org.jboss.ide.eclipse.archives.test.feature"
-      label="JBoss Tools - Tests - Archives"
-      version="3.6.400.qualifier"
-      provider-name="%providerName"
+      label="JBoss Tools - Tests - Archives (unofficial fork)"
+      version="3.100.0.qualifier"
+      provider-name="%forkProviderName"
       license-feature="org.jboss.tools.foundation.license.feature"
       license-feature-version="0.0.0">
 

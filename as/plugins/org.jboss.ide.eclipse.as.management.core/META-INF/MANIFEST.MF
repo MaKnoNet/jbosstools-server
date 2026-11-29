@@ -10,4 +10,4 @@ Bundle-ActivationPolicy: lazy
 Bundle-RequiredExecutionEnvironment: JavaSE-1.8
 Export-Package: org.jboss.ide.eclipse.as.management.core,
  org.jboss.ide.eclipse.as.management.core.service
-Bundle-Vendor: Red Hat
+Bundle-Vendor: Unofficial fork (not Red Hat)

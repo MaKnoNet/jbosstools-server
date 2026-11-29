@@ -13,6 +13,7 @@ package org.jboss.ide.eclipse.as.core.server.bean;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.regex.Pattern;
 
 import org.jboss.ide.eclipse.as.core.util.IJBossToolingConstants;
 
@@ -37,6 +38,9 @@ public class ServerBeanTypeWildfly10Plus extends JBossServerType {
 	
 	public static class ServerBeanTypeWildfly10PlusCondition extends AbstractCondition {
 		
+		/** These server types only know two-digit major versions, e.g. "10.1". */
+		private static final Pattern MAJOR_MINOR_PREFIX = Pattern.compile("\\d{2}\\.\\d"); //$NON-NLS-1$
+
 		private String version4Char;
 		private String serverTypeId;
 		private String productFolder;
@@ -55,9 +59,9 @@ public class ServerBeanTypeWildfly10Plus extends JBossServerType {
 		}
 
 		/**
-		 * Reads the release version of the product module. Older installations ship its manifest
-		 * unpacked in {@code <slot>/dir/META-INF}, newer ones (e.g. WildFly 42) only inside the
-		 * jar of the module.
+		 * Reads the release version of the product module. Some installations ship its manifest
+		 * unpacked in {@code <slot>/dir/META-INF}, others only inside the jar of the module
+		 * (seen with WildFly 33.0.2, 39.0.1 and 42.0.0).
 		 */
 		static String readProductVersion(File location, String slot) {
 			File[] moduleRoots = new File[]{new File(location, "modules")};
@@ -71,14 +75,11 @@ public class ServerBeanTypeWildfly10Plus extends JBossServerType {
 
 		public static String getFullVersionWildFly10Impl(String vers, 
 				String version4Char, String serverTypeId) {
-			if( vers == null )
+			if( vers == null || !MAJOR_MINOR_PREFIX.matcher(vers).lookingAt() )
 				return null;
-			
-			String targetMajorMinor = vers.substring(0,2) + vers.substring(3,4);
-			String conditionMajorMinor = version4Char.substring(0,2) + version4Char.substring(3,4);
-			
-			int conditionMajorMinorInt = Integer.parseInt(conditionMajorMinor);
-			int targetMajorMinorInt = Integer.parseInt(targetMajorMinor);
+
+			int conditionMajorMinorInt = toMajorMinor(version4Char);
+			int targetMajorMinorInt = toMajorMinor(vers);
 			if( conditionMajorMinorInt < 240 || targetMajorMinorInt < 240 ) {
 				// Old logic
 				if( vers.startsWith(version4Char.substring(0,3))) {
@@ -94,6 +95,11 @@ public class ServerBeanTypeWildfly10Plus extends JBossServerType {
 			return null;
 		}
 		
+		/** Turns a version that starts with {@code MAJOR_MINOR_PREFIX} into e.g. 380 for "38.0.1". */
+		private static int toMajorMinor(String version) {
+			return Integer.parseInt(version.substring(0,2) + version.substring(3,4));
+		}
+
 		private static boolean isMyResponsibility(int conditionMajorMinorInt, 
 				int targetMajorMinorInt, String serverTypeId) {
 			// Find all wildfly server types above me

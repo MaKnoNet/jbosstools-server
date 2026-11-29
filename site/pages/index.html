@@ -12,12 +12,21 @@
   <h1>Eclipse update site: JBoss Server Adapter with WildFly 38+</h1>
   <p><strong>Unofficial community fork.</strong> Not provided, endorsed or supported by Red Hat
      or the JBoss Tools project.</p>
+  <p><strong>Prerequisite:</strong> this site replaces the Server Tools only. It does not contain
+     the JBoss Tools parts they require (Foundation, Runtime, Stacks, Common and Usage).
+     Install the original JBoss Tools server adapter first.</p>
   <ol>
+    <li>Back up your Eclipse installation.</li>
     <li>In Eclipse choose <em>Help &gt; Install New Software... &gt; Add...</em></li>
     <li>Enter the address of this page.</li>
     <li>Select the server adapter entries you need.</li>
     <li>Uncheck <em>Contact all update sites during install to find required software</em>.</li>
     <li>Review the <em>Install Details</em> page before you finish.</li>
   </ol>
+  <p>To return to the original project, uninstall the features of the provider
+     <em>Unofficial fork (not Red Hat)</em> under
+     <em>Help &gt; About Eclipse &gt; Installation Details</em>, restart and install the original
+     again. Details and test status:
+     <a href="https://github.com/MaKnoNet/jbosstools-server#readme">README of this fork</a>.</p>
 </body>
 </html>
