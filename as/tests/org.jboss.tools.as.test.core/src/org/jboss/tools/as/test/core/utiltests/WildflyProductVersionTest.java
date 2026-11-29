@@ -14,19 +14,27 @@ import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.jar.Attributes;
 import java.util.jar.JarOutputStream;
 import java.util.jar.Manifest;
+import java.util.stream.Stream;
 import org.jboss.ide.eclipse.as.core.server.bean.JBossServerType;
 import org.jboss.ide.eclipse.as.core.server.bean.ServerBeanLoader;
 import org.jboss.ide.eclipse.as.core.server.bean.ServerBeanTypeWildfly10Plus.ServerBeanTypeWildfly10PlusCondition;
 import org.jboss.ide.eclipse.as.core.util.IJBossToolingConstants;
 import org.jboss.tools.as.test.core.internal.utils.ServerCreationTestUtils;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 
 public class WildflyProductVersionTest {
     private static final String PRODUCT_SLOT = "modules/system/layers/base/org/jboss/as/product/main";
     private static final String RELEASE_VERSION_KEY = "JBoss-Product-Release-Version";
+
+    @Rule
+    public final TemporaryFolder temporaryFolder = new TemporaryFolder();
 
     @Test
     public void versionWithOneDigitMajorIsRejected() {
@@ -47,7 +55,7 @@ public class WildflyProductVersionTest {
 
     @Test
     public void productVersionIsReadFromModuleJarWithoutUnpackedManifest() throws IOException {
-        File server = ServerCreationTestUtils.createMockServerLayout(IJBossToolingConstants.SERVER_WILDFLY_380);
+        File server = copyOfMockServer(IJBossToolingConstants.SERVER_WILDFLY_380);
         File slot = new File(server, PRODUCT_SLOT);
         File unpackedManifest = new File(slot, "dir/META-INF/manifest.mf");
         assertTrue(unpackedManifest.delete());
@@ -57,6 +65,18 @@ public class WildflyProductVersionTest {
 
         assertEquals(JBossServerType.WILDFLY380, loader.getServerType());
         assertEquals("38.0.1.Final", loader.getFullServerVersion());
+    }
+
+    /** The mock layouts are shared between tests, so a test which changes one works on a copy. */
+    private File copyOfMockServer(String serverType) throws IOException {
+        Path source = ServerCreationTestUtils.createMockServerLayout(serverType).toPath();
+        Path target = temporaryFolder.newFolder(serverType).toPath();
+        try (Stream<Path> paths = Files.walk(source)) {
+            for (Path path : (Iterable<Path>) paths::iterator) {
+                Files.copy(path, target.resolve(source.relativize(path)), StandardCopyOption.REPLACE_EXISTING);
+            }
+        }
+        return target.toFile();
     }
 
     private static String matchAgainstWildfly10(String version) {

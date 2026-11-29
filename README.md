@@ -23,6 +23,11 @@ Automated tests (Windows, Java 21, 2026-11-28), compared with the original proje
 
 - Unit tests and the integration tests `as.itests` and `management.itests`: no test case that
   passes in the original fails in this fork. Both projects have failing cases in this setup.
+- Some of the failing cases exist only in this fork. In the unit tests these are the
+  `ServerDefaultLaunchArgsTest` cases for WildFly 35+ and 38+. On Windows this test also fails
+  for WildFly 24 and 27, in the original too: it expects `/` in a path of the remote start
+  command, which contains `\` there. The integration tests add cases for WildFly 35+ and 38+
+  which fail here, for example because these servers are not installed in the expected place.
 - WildFly 38+ adapter against a copy of WildFly 42.0.0: the tests for version detection and server
   setup pass. The tests that need a running server fail in this setup (Java 8 is missing, no
   connection to the server), so start and deployment are **not** covered by automated tests.
@@ -68,10 +73,12 @@ Requires Java 21 and Maven 3.9:
     mvn clean verify -DskipTests -DskipITests
 
 The integration tests (`-DskipITests=false`) need paths without spaces. They download WildFly 24,
-26 and 27, but not 35+ or 38+. To test those, point the build at a **copy** of an installation
-(the tests start the server and deploy into it):
+26 and 27, but not 35+ or 38+. To test those, point the build at **copies** of installations
+(the tests start the server and deploy into it). Use two different directories: a WildFly 35, 36
+or 37 for the 35+ server type and a WildFly 38 or newer for the 38+ server type. If both
+properties name the same directory, only one of the two types is tested.
 
-    -Djbosstools.test.jboss.home.35.0=<path> -Djbosstools.test.jboss.home.38.0=<path>
+    -Djbosstools.test.jboss.home.35.0=<path of 35 to 37> -Djbosstools.test.jboss.home.38.0=<path of 38 or newer>
 
 The update site is created in `site/target/repository`. A push to `main` builds it without running
 tests and publishes it to GitHub Pages (`.github/workflows/publish_update_site.yml`). Pushes that

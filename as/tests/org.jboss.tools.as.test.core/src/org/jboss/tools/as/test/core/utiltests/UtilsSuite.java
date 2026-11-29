@@ -24,7 +24,8 @@ import org.junit.runners.Suite.SuiteClasses;
 	VersionStringUtilTest.class,
 	ServerHomeValidationUtilityTest.class,
 	WildflyProductVersionTest.class,
-	BundledStacksLoaderTest.class
+	BundledStacksLoaderTest.class,
+	RuntimeTypeVendorTest.class
 })
 public class UtilsSuite {
 }

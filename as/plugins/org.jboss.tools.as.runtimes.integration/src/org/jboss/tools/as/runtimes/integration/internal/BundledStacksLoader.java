@@ -48,7 +48,9 @@ public class BundledStacksLoader extends StacksManager {
     }
 
     /**
-     * @return the stacks of the given file, or {@code null} if it cannot be read. The reason is logged.
+     * @return the stacks of the given file, or {@code null}. Nothing is logged if the argument is
+     *     {@code null} or the file does not exist. If an existing file cannot be read or parsed, the
+     *     reason is logged.
      */
     public Stacks load(File stacksFile) {
         try {
