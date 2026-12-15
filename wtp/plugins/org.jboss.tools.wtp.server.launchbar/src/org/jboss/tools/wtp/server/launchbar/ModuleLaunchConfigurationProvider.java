@@ -68,7 +68,7 @@ public class ModuleLaunchConfigurationProvider implements ILaunchConfigurationPr
 		String validName = getValidLaunchConfigurationName(descriptorName);
 		ILaunchConfigurationWorkingCopy wc = type.newInstance(null, validName);
 		
-		String tName = target.getName();
+		String tName = target.getId();
 		if( descriptor instanceof ModuleLaunchDescriptor ) {
 			
 			// I would prefer to somehow pass an actual Object here, but cannot persist it in launch config
